@@ -76,7 +76,7 @@ location /api/ {
 ### ``` location /api/ {...}```
 이 블록은 ```/api/```로 시작하는 요청에 대해 특정 동작을 의미하는 블록입니다.
 
-### ``` proxy_pass http://backend_api;
+### ``` proxy_pass http://backend_api;```
 ```/api/```로 시작하는 요청을 ```http://backend_api```라는 위에서 설정해준 upstream 그룹으로 전달합니다.
 
 ### ```proxy_set_header Host $host;```
@@ -91,4 +91,16 @@ location /api/ {
 - 요청 URL에서 ```/api/```를 제거하고 백엔드 서버로 전달합니다.
 - 클라이언트가 ```/api/test```로 요청할 경우, 백엔드 서버에 ```/test```로 치환하여 요청합니다. 이는 was의 context path에 맞게 설정해주어야 합니다
 
-이를 통해 Nginx를 통한 로드밸런싱 환경 구축 및 세션 처리 방법에 대해 알아봤습니다.!
+## 로드밸런싱 적용 검증
+로드밸런싱 환경을 구축했으니 적용이 잘 됐는지 확인해 봐야겠죠<br>
+백엔드 서버에 ResponseEntity 포맷팅 AOP에 응답을 보내주는 서버의 port를 헤더에 담아서 보내줍니다.
+![image](https://github.com/user-attachments/assets/e8cd0086-e175-4fa1-b364-c545f04d134e)<br>
+이제 API 요청을 보내는 네트워크를 확인해보면 아래와 같이 헤더에 응답 서버의 포트를 확인할 수 있습니다.
+![8081 적용 사진](https://github.com/user-attachments/assets/b8e41ca7-daa0-4ece-afc5-3d180c00ef23)<br>
+다른 API 요청이 8081 서버 요청이 잘 유지되는지 확인<br>
+![8081 유지 사진](https://github.com/user-attachments/assets/f91f8b3f-9ded-41a9-9609-752a0b9b6c22)
+<br><br>
+이제 다른 IP로 8081이 아닌 다른 서버로도 요청이 되는지 확인해보면
+![다른 IP 8080 요청](https://github.com/user-attachments/assets/7a4c5b6f-c055-4117-8898-0c72f2fe3db4)
+<br>
+로드밸런싱이 잘 적용되는걸로 확인이 됩니다.
